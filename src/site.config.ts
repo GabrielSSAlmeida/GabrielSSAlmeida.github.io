@@ -21,26 +21,29 @@ export interface TimelineItem {
   description?: string
 }
 
-// TODO: fill in with your own text and résumé.
 export const about = {
   role: 'Software Engineer | Embedded Software Engineer',
   location: 'Brazil',
   bio: [
-    "Hi, I'm Gabriel. Write a short paragraph here about who you are and what you work on.",
-    'Use a second paragraph for what you write about on this blog and why.',
+    "Hi everyone, I'm Gabriel. As a student looking to change my career path, I'm eager to learn more about \
+    Embedded Systems and Linux Kernel development.",
+
+    'This blog is intended to share my learning journey, showcase my projects, and document my questions and \
+    discoveries. I hope it can be useful to someone else :)',
   ],
   experience: [
     {
-      title: 'Your current role',
-      place: 'Company',
-      period: '2024 — Present',
-      description: 'One or two lines about what you do there.',
+      title: 'R&D Intern Torizon',
+      place: 'Toradex',
+      period: '2026 - Present',
+      description: 'Automating tests for the Torizon Ecosystem, maintaining hardware test infrastructure, and developing \
+      a test framework built on top of Labgrid.',
     },
     {
-      title: 'Previous role',
-      place: 'Company',
-      period: '2022 — 2024',
-      description: 'One or two lines about what you did there.',
+      title: 'Web Full stack developer Intern',
+      place: 'SCData',
+      period: '2024 - 2026',
+      description: 'Web application development, CI/CD management, and direct client communication.',
     },
   ] satisfies TimelineItem[],
   education: [
@@ -62,9 +65,17 @@ export const about = {
     'Linux Kernel',
     'Yocto',
     'U-boot',
+    'Git',
     'React',
+    'React Native',
     'Python',
     'TypeScript',
-    'Git',
+    'Django',
+    'PostgreSQL',
+    'Jenkins',
+    'Docker',
+    'Labgrid',
+    'Java',
+    'NodeJS',
   ],
 }
