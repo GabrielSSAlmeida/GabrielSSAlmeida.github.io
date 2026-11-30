@@ -1,10 +1,11 @@
+import type React from 'react'
 import { useState } from 'react'
 import { GithubIcon, LinkedinIcon, MailIcon, MapPinIcon } from '../components/Icons'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import { about, avatarUrl, githubUrl, site, type TimelineItem } from '../site.config'
 import './AboutPage.css'
 
-export function AboutPage() {
+export const AboutPage: React.FC = () => {
   useDocumentTitle('About')
   return (
     <div className="page page--narrow mx-auto about">
@@ -64,7 +65,11 @@ export function AboutPage() {
   )
 }
 
-function SectionLabel({ children }: { children: string }) {
+interface SectionLabelProps {
+  children: string
+}
+
+const SectionLabel: React.FC<SectionLabelProps> = ({ children }) => {
   return (
     <h2 className="section-label d-flex align-items-center mt-3 mb-4 font-monospace fw-medium text-uppercase text-body-tertiary">
       {children}
@@ -72,7 +77,7 @@ function SectionLabel({ children }: { children: string }) {
   )
 }
 
-function Avatar() {
+const Avatar: React.FC = () => {
   const [failed, setFailed] = useState(false)
   return (
     <div className="about__avatar position-relative flex-shrink-0 rounded-circle">
@@ -92,7 +97,12 @@ function Avatar() {
   )
 }
 
-function Timeline({ title, items }: { title: string; items: TimelineItem[] }) {
+interface TimelineProps {
+  title: string
+  items: TimelineItem[]
+}
+
+const Timeline: React.FC<TimelineProps> = ({ title, items }) => {
   if (items.length === 0) return null
   return (
     <section className="about__section">

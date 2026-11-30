@@ -1,3 +1,4 @@
+import type React from 'react'
 import ReactMarkdown, { type Components } from 'react-markdown'
 import { Link } from 'react-router'
 import rehypeHighlight from 'rehype-highlight'
@@ -21,7 +22,11 @@ const components: Components = {
   },
 }
 
-export default function Markdown({ children }: { children: string }) {
+interface MarkdownProps {
+  children: string
+}
+
+const Markdown: React.FC<MarkdownProps> = ({ children }) => {
   return (
     <div className="prose">
       <ReactMarkdown
@@ -34,3 +39,5 @@ export default function Markdown({ children }: { children: string }) {
     </div>
   )
 }
+
+export default Markdown

@@ -1,10 +1,11 @@
+import type React from 'react'
 import { EmptyState } from '../components/EmptyState'
 import { PageHero } from '../components/PageHero'
 import { SeriesCard } from '../components/SeriesCard'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import { series } from '../lib/content'
 
-export function SeriesListPage() {
+export const SeriesListPage: React.FC = () => {
   useDocumentTitle('Series')
   return (
     <>

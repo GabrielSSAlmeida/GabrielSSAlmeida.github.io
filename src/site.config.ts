@@ -6,6 +6,8 @@ export const site = {
   githubUser: 'GabrielSSAlmeida',
   linkedin: 'https://www.linkedin.com/in/gabriel-almeida-3873a9243/',
   email: '', // optional; leave empty to hide
+  // GoatCounter endpoint for visitor stats (https://galmeida02.goatcounter.com). Leave empty to disable.
+  goatcounter: 'https://galmeida02.goatcounter.com/count',
 }
 
 export const githubUrl = `https://github.com/${site.githubUser}`

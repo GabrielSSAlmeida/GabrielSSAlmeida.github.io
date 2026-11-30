@@ -1,3 +1,4 @@
+import type React from 'react'
 import { lazy, Suspense } from 'react'
 import { Link, useParams } from 'react-router'
 import { ArrowLeftIcon, ArrowRightIcon } from '../components/Icons'
@@ -11,7 +12,7 @@ import './PostPage.css'
 // Markdown + syntax highlighting are the heaviest dependencies, so they're only loaded on post pages.
 const Markdown = lazy(() => import('../components/Markdown'))
 
-export function PostPage() {
+export const PostPage: React.FC = () => {
   const { slug = '' } = useParams()
   const post = getPost(slug)
   useDocumentTitle(post?.title)
@@ -53,7 +54,12 @@ export function PostPage() {
   )
 }
 
-function SeriesToc({ series, current }: { series: Series; current: Post }) {
+interface SeriesNavProps {
+  series: Series
+  current: Post
+}
+
+const SeriesToc: React.FC<SeriesNavProps> = ({ series, current }) => {
   const index = series.posts.findIndex((p) => p.slug === current.slug)
   return (
     <aside className="series-toc rounded-3 bg-body-tertiary">
@@ -80,7 +86,7 @@ function SeriesToc({ series, current }: { series: Series; current: Post }) {
   )
 }
 
-function SeriesPager({ series, current }: { series: Series; current: Post }) {
+const SeriesPager: React.FC<SeriesNavProps> = ({ series, current }) => {
   const index = series.posts.findIndex((p) => p.slug === current.slug)
   const prev = series.posts[index - 1]
   const next = series.posts[index + 1]

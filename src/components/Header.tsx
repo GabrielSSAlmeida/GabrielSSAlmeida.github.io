@@ -1,3 +1,4 @@
+import type React from 'react'
 import { NavLink } from 'react-router'
 import { githubUrl, site } from '../site.config'
 import { GithubIcon, LinkedinIcon } from './Icons'
@@ -11,7 +12,7 @@ const NAV = [
   { to: '/about', label: 'About', end: false },
 ]
 
-export function Header() {
+export const Header: React.FC = () => {
   return (
     <header className="header sticky-top border-bottom border-soft">
       <div className="header__inner d-grid align-items-center mx-auto">

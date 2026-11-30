@@ -1,8 +1,9 @@
+import type React from 'react'
 import { githubUrl, site } from '../site.config'
 import { Logo } from './Logo'
 import './Footer.css'
 
-export function Footer() {
+export const Footer: React.FC = () => {
   return (
     <footer className="footer border-top border-soft">
       <div className="footer__inner d-flex flex-wrap align-items-center justify-content-between mx-auto">

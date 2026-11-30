@@ -1,9 +1,10 @@
+import type React from 'react'
 import { Link } from 'react-router'
 import { ArrowLeftIcon } from '../components/Icons'
 import { PageHero } from '../components/PageHero'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 
-export function NotFoundPage() {
+export const NotFoundPage: React.FC = () => {
   useDocumentTitle('Not found')
   return (
     <PageHero title="404" subtitle="This page doesn't exist, or it was moved.">

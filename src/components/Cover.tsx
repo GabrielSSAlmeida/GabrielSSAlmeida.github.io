@@ -1,3 +1,4 @@
+import type React from 'react'
 import './Cover.css'
 
 interface CoverProps {
@@ -7,7 +8,7 @@ interface CoverProps {
 }
 
 /** Post/series image. Without an image, renders a generated placeholder so cards stay consistent. */
-export function Cover({ src, label, className = '' }: CoverProps) {
+export const Cover: React.FC<CoverProps> = ({ src, label, className = '' }) => {
   if (src) {
     return <img className={`d-block w-100 h-100 object-fit-cover ${className}`} src={src} alt="" loading="lazy" />
   }

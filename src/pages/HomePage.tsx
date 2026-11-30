@@ -1,3 +1,4 @@
+import type React from 'react'
 import { useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router'
 import { EmptyState } from '../components/EmptyState'
@@ -20,7 +21,7 @@ function matches(post: Post, query: string, tag: string | null): boolean {
     .every((word) => haystack.includes(word))
 }
 
-export function HomePage() {
+export const HomePage: React.FC = () => {
   useDocumentTitle()
   // Filters live in the URL (?q=...&tag=...) so filtered views are shareable.
   const [params, setParams] = useSearchParams()

@@ -1,3 +1,4 @@
+import type React from 'react'
 import { Route, Routes } from 'react-router'
 import { Layout } from './components/Layout'
 import { HomePage } from './pages/HomePage'
@@ -7,7 +8,7 @@ import { SeriesPage } from './pages/SeriesPage'
 import { AboutPage } from './pages/AboutPage'
 import { NotFoundPage } from './pages/NotFoundPage'
 
-export default function App() {
+const App: React.FC = () => {
   return (
     <Routes>
       <Route element={<Layout />}>
@@ -21,3 +22,5 @@ export default function App() {
     </Routes>
   )
 }
+
+export default App

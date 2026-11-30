@@ -1,3 +1,4 @@
+import type React from 'react'
 import type { ReactNode } from 'react'
 import './PageHero.css'
 
@@ -10,7 +11,7 @@ interface PageHeroProps {
 }
 
 /** Page header: title + subtitle, with an optional right-aligned slot. */
-export function PageHero({ title, subtitle, aside, children }: PageHeroProps) {
+export const PageHero: React.FC<PageHeroProps> = ({ title, subtitle, aside, children }) => {
   return (
     <section className="border-bottom border-soft">
       <div className="hero__inner d-flex justify-content-between mx-auto">

@@ -1,3 +1,4 @@
+import type React from 'react'
 import { Link, useParams } from 'react-router'
 import { ArrowLeftIcon } from '../components/Icons'
 import { PageHero } from '../components/PageHero'
@@ -8,7 +9,7 @@ import { formatDate, plural } from '../lib/format'
 import { NotFoundPage } from './NotFoundPage'
 import './SeriesPage.css'
 
-export function SeriesPage() {
+export const SeriesPage: React.FC = () => {
   const { slug = '' } = useParams()
   const s = getSeries(slug)
   useDocumentTitle(s?.title)

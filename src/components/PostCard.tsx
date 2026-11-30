@@ -1,3 +1,4 @@
+import type React from 'react'
 import { Link } from 'react-router'
 import type { Post } from '../lib/content'
 import { ArrowRightIcon } from './Icons'
@@ -7,7 +8,11 @@ import { SeriesBadge } from './SeriesBadge'
 import { Tag } from './Tag'
 import './PostCard.css'
 
-export function PostCard({ post }: { post: Post }) {
+interface PostCardProps {
+  post: Post
+}
+
+export const PostCard: React.FC<PostCardProps> = ({ post }) => {
   return (
     <article className="post-card card overflow-hidden">
       <div className="post-card__media">

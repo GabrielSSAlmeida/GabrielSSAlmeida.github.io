@@ -1,3 +1,4 @@
+import type React from 'react'
 import './Tag.css'
 
 interface TagProps {
@@ -8,7 +9,7 @@ interface TagProps {
 }
 
 /** `chip` = filter button (Home), `pill` = small label on cards. */
-export function Tag({ children, active = false, onClick, variant = 'pill' }: TagProps) {
+export const Tag: React.FC<TagProps> = ({ children, active = false, onClick, variant = 'pill' }) => {
   const className =
     variant === 'chip'
       ? `tag-chip btn btn-toggle d-inline-flex align-items-center rounded-1 font-monospace fw-medium${active ? ' active' : ''}`

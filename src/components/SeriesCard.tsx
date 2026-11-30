@@ -1,3 +1,4 @@
+import type React from 'react'
 import { Link } from 'react-router'
 import type { Series } from '../lib/content'
 import { formatMonth, plural } from '../lib/format'
@@ -7,7 +8,11 @@ import './SeriesCard.css'
 
 const PREVIEW_COUNT = 3
 
-export function SeriesCard({ series }: { series: Series }) {
+interface SeriesCardProps {
+  series: Series
+}
+
+export const SeriesCard: React.FC<SeriesCardProps> = ({ series }) => {
   const preview = series.posts.slice(0, PREVIEW_COUNT)
   const remaining = series.posts.length - preview.length
 

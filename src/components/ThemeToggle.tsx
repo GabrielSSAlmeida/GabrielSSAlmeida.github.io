@@ -1,7 +1,8 @@
+import type React from 'react'
 import { useTheme } from '../hooks/useTheme'
 import { MoonIcon, SunIcon } from './Icons'
 
-export function ThemeToggle() {
+export const ThemeToggle: React.FC = () => {
   const { theme, toggle } = useTheme()
   const next = theme === 'dark' ? 'light' : 'dark'
   return (
