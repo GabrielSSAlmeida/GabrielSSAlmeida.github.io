@@ -16,4 +16,11 @@ export const seriesDefinitions: SeriesDefinition[] = [
     title: 'Getting Started',
     description: 'An example series. Edit or remove it in src/content/series.ts.',
   },
+  {
+    slug: 'bootlin-linux-kernel',
+    title: "Adapting Bootlin's Linux Kernel Labs to the Colibri iMX8",
+    description: "A walkthrough of Bootlin's Linux Kernel Development course, \
+    adapted to the Colibri iMX8 hardware, which is not officially supported by Bootlin.",
+    cover: 'public/images/series/cover-image1.jpeg',
+  }
 ]
