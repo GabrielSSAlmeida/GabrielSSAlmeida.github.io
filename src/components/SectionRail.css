@@ -1,0 +1,102 @@
+.section-rail {
+  top: calc(50% + 30px); /* centered in the area below the 60px sticky header */
+  right: 20px;
+  transform: translateY(-50%);
+  z-index: 1010; /* below the sticky header (1020) */
+}
+
+.section-rail__bars {
+  gap: 12px;
+  padding: 8px 4px;
+}
+
+.section-rail__bar {
+  height: 3px;
+  border-radius: 2px;
+  background: var(--border);
+  transition: background 0.15s;
+}
+
+/* Bars shrink with the heading level */
+.section-rail__bar--h1 {
+  width: 32px;
+}
+
+.section-rail__bar--h2 {
+  width: 24px;
+}
+
+.section-rail__bar--h3 {
+  width: 17px;
+}
+
+.section-rail__bar--h4 {
+  width: 11px;
+}
+
+.section-rail__bar.is-active {
+  background: var(--accent);
+}
+
+/* Title list, revealed on hover over the rail */
+.section-rail__panel {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: 260px;
+  max-height: 70vh;
+  overflow-y: auto;
+  padding: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(8px, -50%);
+  transition:
+    opacity 0.15s,
+    transform 0.15s,
+    visibility 0.15s;
+}
+
+.section-rail:hover .section-rail__panel,
+.section-rail:focus-within .section-rail__panel {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(0, -50%);
+}
+
+.section-rail__link {
+  padding: 5px 8px;
+  border-radius: 6px;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+/* Text gets smaller and more indented with the heading level */
+.section-rail__link--h1 {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.section-rail__link--h2 {
+  padding-left: 18px;
+  font-size: 0.88rem;
+}
+
+.section-rail__link--h3 {
+  padding-left: 28px;
+  font-size: 0.82rem;
+}
+
+.section-rail__link--h4 {
+  padding-left: 38px;
+  font-size: 0.77rem;
+}
+
+.section-rail__link:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.section-rail__link.is-active {
+  color: var(--accent-text);
+}
