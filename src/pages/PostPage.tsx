@@ -1,8 +1,9 @@
 import type React from 'react'
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, useRef } from 'react'
 import { Link, useParams } from 'react-router'
 import { ArrowLeftIcon, ArrowRightIcon } from '../components/Icons'
 import { PostMeta } from '../components/PostMeta'
+import { SectionRail } from '../components/SectionRail'
 import { Tag } from '../components/Tag'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import { getPost, getSeries, type Post, type Series } from '../lib/content'
@@ -14,6 +15,7 @@ const Markdown = lazy(() => import('../components/Markdown'))
 
 export const PostPage: React.FC = () => {
   const { slug = '' } = useParams()
+  const bodyRef = useRef<HTMLDivElement>(null)
   const post = getPost(slug)
   useDocumentTitle(post?.title)
   if (!post) return <NotFoundPage />
@@ -42,7 +44,7 @@ export const PostPage: React.FC = () => {
         </div>
       </header>
 
-      <div className="page page--prose mx-auto pt-5">
+      <div ref={bodyRef} className="page page--prose mx-auto pt-5">
         {post.cover && <img className="post__cover d-block w-100 border" src={post.cover} alt="" />}
         {s && <SeriesToc series={s} current={post} />}
         <Suspense fallback={<div className="post__loading" />}>
@@ -50,6 +52,7 @@ export const PostPage: React.FC = () => {
         </Suspense>
         {s && <SeriesPager series={s} current={post} />}
       </div>
+      <SectionRail key={slug} contentRef={bodyRef} />
     </article>
   )
 }
