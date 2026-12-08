@@ -5,7 +5,7 @@ description: Set up the documentation, bootloader, kernel, and root filesystem o
 tags: [Linux Kernel, Bootlin, Course, Toradex, Colibri iMX8]
 series: bootlin-linux-kernel
 seriesOrder: 1
-cover: public/images/series/cover-image1.jpeg
+cover: /images/series/cover-image1.jpeg
 draft: false
 ---
 
