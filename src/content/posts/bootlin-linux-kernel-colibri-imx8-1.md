@@ -30,3 +30,42 @@ Be aware that these posts are a COMPLEMENT to the original training, not a compl
 > Of course, in this age of AI, I've used AI for some particular things throughout the training. I'll let you know whenever I've used it.
 
 I hope you enjoy this material!
+
+## Bootloader setup
+
+Bootlin's material starts with setting up the environment, cloning the kernel code, and giving a taste of how to use Git. You can follow all these parts as they are. Things start to get exciting for us in the 'Board setup' section, where serial console access and bootloader configurations are introduced.
+
+### Technical documentation
+
+Following the same pattern as Bootlin, I would recommend taking a (brief) look at the technical documentation because it will be our source of information from here on. I was able to adapt all the course steps just by looking at these four documents:
+
+| Link | Use example |
+| --- | --- |
+| [Colibri iMX8X Datasheet](https://docs.toradex.com/105670-colibri-imx8x-datasheet.pdf) | To check the Colibri's hardware features, available interfaces, and SODIMM pinout. |
+| [Aster Carrier Board Datasheet](https://docs.toradex.com/103048-colibri-arm-aster-carrier-board-datasheet.pdf) | To find the carrier board's header pinouts, identify available LEDs, and understand where to connect external devices. |
+| [Aster Carrier Board – Altium Design](https://developer.toradex.com/hardware/colibri-som-family/carrier-boards/aster-carrier-board/) | To inspect the carrier board's schematics and PCB layout. Combined with the datasheet, it helps you identify the correct headers and understand how the board's interfaces are connected. |
+| [i.MX 8QuadMax Applications Processor Reference Manual (IMX8QMRM)](https://www.nxp.com/webapp/Download?colCode=IMX8QMRM) (registration required) | To find more detailed information about the iMX8QXP's peripherals and hardware, such as the LPUART specifications and registers. |
+
+NOTE: Note that the IMX8QMRM reference manual also applies to the iMX8QXP, which is the processor used on our board.
+
+<details>
+<summary>If you cannot use the IMX8QMRM download link above:</summary>
+
+Go to [https://www.nxp.com/products/i.MX8#documentation](https://www.nxp.com/products/i.MX8#documentation) and filter by "i.MX 8QuadMax Applications Processor Reference Manual [IMX8QMRM]".
+
+</details>
+
+Don't worry if you think this is too much information. You don't need to read everything, and I'll point out the important parts when the time comes. For now, just know that these documents exist and are extremely useful.
+
+### Serial communication
+
+If you are using a Colibri iMX8QXP with an Aster Carrier Board like me, the serial debug interface is available through the same X4 connector that powers the board. I used picocom, as Bootlin recommends, and it worked very well. However, unlike in their setup, the serial console will be available at `/dev/ttyUSB0`. For more details, you can check [Toradex - Configuring serial port debug console](https://developer.toradex.com/software/development-resources/configuring-serial-port-debug-console-linuxu-boot/).
+
+### Network setup
+
+Before we start with the bootloader, let me explain my weird network setup. Here at home, I don't have an Ethernet cable long enough to connect my computer to my router, so I've always used Wi-Fi. This started getting complicated at this stage because we need the Colibri board and my host computer to be on the same network, but I couldn't connect the board to my router. To solve this, I connected a short Ethernet cable directly to my computer and set up a static IP address on my notebook:
+
+
+![Setting up a static IP on my Ubuntu host machine](images/posts/bootlin-linux-kernel-colibri-imx8-1/setting-up-ip.png)
+
+Therefore, from the Colibri's point of view, my host machine always has the IP address 192.168.0.20. We'll configure the board's IP address soon in U-Boot.
