@@ -72,3 +72,10 @@ Put images in `public/images/posts/` and reference them with an absolute path:
 - [ ] ~~Strikethrough~~
 
 > Block quotes look like this.
+
+<details>
+<summary>Click to expand</summary>
+
+Conteúdo em **markdown** aqui.
+
+</details>

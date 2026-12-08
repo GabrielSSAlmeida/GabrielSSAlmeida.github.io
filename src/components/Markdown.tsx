@@ -2,6 +2,7 @@ import type React from 'react'
 import ReactMarkdown, { type Components } from 'react-markdown'
 import { Link } from 'react-router'
 import rehypeHighlight from 'rehype-highlight'
+import rehypeRaw from 'rehype-raw'
 import rehypeSlug from 'rehype-slug'
 import remarkGfm from 'remark-gfm'
 import './Markdown.css'
@@ -31,7 +32,7 @@ const Markdown: React.FC<MarkdownProps> = ({ children }) => {
     <div className="prose">
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
-        rehypePlugins={[rehypeSlug, [rehypeHighlight, { detect: false }]]}
+        rehypePlugins={[rehypeRaw, rehypeSlug, [rehypeHighlight, { detect: false }]]}
         components={components}
       >
         {children}
