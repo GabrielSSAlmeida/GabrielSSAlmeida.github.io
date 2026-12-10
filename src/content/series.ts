@@ -18,9 +18,9 @@ export const seriesDefinitions: SeriesDefinition[] = [
   },
   {
     slug: 'bootlin-linux-kernel',
-    title: "Adapting Bootlin's Linux Kernel Labs to the Colibri iMX8",
+    title: "Adapting Bootlin's Linux Kernel Labs to the Colibri iMX8X",
     description: "A walkthrough of Bootlin's Linux Kernel Development course, \
-    adapted to the Colibri iMX8 hardware, which is not officially supported by Bootlin.",
+    adapted to the Colibri iMX8X hardware, which is not officially supported by Bootlin.",
     cover: '/images/series/cover-image1.jpeg',
   }
 ]

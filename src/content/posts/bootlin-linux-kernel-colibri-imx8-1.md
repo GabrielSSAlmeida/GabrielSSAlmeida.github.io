@@ -1,8 +1,8 @@
 ---
-title: "Bootlin Labs on Colibri iMX8 #1: Board Setup"
+title: "Bootlin Labs on Colibri iMX8X #1: Board Setup"
 date: 2026-11-30
 description: Set up the documentation, bootloader, kernel, and root filesystem on the Colibri.
-tags: [Linux Kernel, Bootlin, Course, Toradex, Colibri iMX8]
+tags: [Linux Kernel, Bootlin, Course, Toradex, Colibri iMX8X]
 series: bootlin-linux-kernel
 seriesOrder: 1
 cover: /images/series/cover-image1.jpeg
@@ -44,14 +44,12 @@ Following the same pattern as Bootlin, I would recommend taking a (brief) look a
 | [Colibri iMX8X Datasheet](https://docs.toradex.com/105670-colibri-imx8x-datasheet.pdf) | To check the Colibri's hardware features, available interfaces, and SODIMM pinout. |
 | [Aster Carrier Board Datasheet](https://docs.toradex.com/103048-colibri-arm-aster-carrier-board-datasheet.pdf) | To find the carrier board's header pinouts, identify available LEDs, and understand where to connect external devices. |
 | [Aster Carrier Board – Altium Design](https://developer.toradex.com/hardware/colibri-som-family/carrier-boards/aster-carrier-board/) | To inspect the carrier board's schematics and PCB layout. Combined with the datasheet, it helps you identify the correct headers and understand how the board's interfaces are connected. |
-| [i.MX 8QuadMax Applications Processor Reference Manual (IMX8QMRM)](https://www.nxp.com/webapp/Download?colCode=IMX8QMRM) (registration required) | To find more detailed information about the iMX8QXP's peripherals and hardware, such as the LPUART specifications and registers. |
-
-NOTE: Note that the IMX8QMRM reference manual also applies to the iMX8QXP, which is the processor used on our board.
+| [i.MX 8DualXPlus/8QuadXPlus Applications Processor Reference Manual[IMX8DQXPRM]](https://www.nxp.com/webapp/Download?colCode=IMX8DQXPRM) (registration required) | To find more detailed information about the iMX8QXP's peripherals and hardware, such as the LPUART specifications and registers. |
 
 <details>
-<summary>If you cannot use the IMX8QMRM download link above:</summary>
+<summary>If you cannot use the IMX8DQXPRM download link above:</summary>
 
-Go to [https://www.nxp.com/products/i.MX8#documentation](https://www.nxp.com/products/i.MX8#documentation) and filter by "i.MX 8QuadMax Applications Processor Reference Manual [IMX8QMRM]".
+Go to [https://www.nxp.com/products/i.MX8X#documentation](https://www.nxp.com/products/i.MX8X#documentation) and filter by "i.MX 8DualXPlus/8QuadXPlus Applications Processor Reference Manual[IMX8DQXPRM]".
 
 </details>
 
@@ -215,4 +213,4 @@ If you've followed this post up to this point and tried to boot your board, you'
 ttyLP3::respawn:/sbin/getty -L  ttyLP3 115200 vt100 # GENERIC_SERIAL
 ```
 
-Wow, that's it! We finally have our own compiled Linux kernel running on a Colibri iMX8. I hope you've enjoyed this post, and I'll see you in the next one. Bye :)
+Wow, that's it! We finally have our own compiled Linux kernel running on a Colibri iMX8X. I hope you've enjoyed this post, and I'll see you in the next one. Bye :)
